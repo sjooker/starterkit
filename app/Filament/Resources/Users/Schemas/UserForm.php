@@ -42,15 +42,6 @@ final class UserForm
                     ->unique()
                     ->email()
                     ->required(),
-                TextInput::make('password')
-                    ->label('Wachtwoord')
-                    ->password()
-                    ->required(fn ($livewire): bool => $livewire instanceof CreateUser)
-                    ->revealable(filament()->arePasswordsRevealable())
-                    ->rule(Password::default())
-                    ->autocomplete('new-password')
-                    ->dehydrated(fn ($state): bool => filled($state))
-                    ->dehydrateStateUsing(fn ($state): string => Hash::make($state)),
                 Select::make('roles')
                     ->label('Rollen')
                     ->multiple()

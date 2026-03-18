@@ -36,6 +36,7 @@ final class AdminPanelProvider extends PanelProvider
             ->spa()
             ->profile()
             ->emailVerification()
+            ->passwordReset()
             ->multiFactorAuthentication(
                 AppAuthentication::make()
                     ->recoverable(),
