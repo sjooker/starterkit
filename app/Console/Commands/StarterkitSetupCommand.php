@@ -52,7 +52,6 @@ final class StarterkitSetupCommand extends Command
 
         if ($this->shouldRunStep('npm install & build', ! File::isDirectory(base_path('node_modules')))) {
             $this->runProcess(['npm', 'install'], base_path());
-            $this->runProcess(['npm', 'install', 'playwright@latest'], base_path());
             $this->runProcess(['npx', 'playwright', 'install'], base_path());
             $this->runProcess(['npm', 'run', 'build'], base_path());
         }
@@ -142,7 +141,7 @@ ASCII;
     {
         return text(
             label: 'What is the name of your app?',
-            default: (string) config('app.name', 'Laravel'),
+            default: '',
             required: true,
         );
     }
