@@ -327,8 +327,12 @@ ASCII;
         $repoUrl = text(
             label: 'Git clone URL (git@github.com:org/repo.git)',
             placeholder: 'git@github.com:org/project.git',
-            required: true,
+            required: false,
         );
+
+		if ($repoUrl === '') {
+			$repoUrl = 'git@github.com:codewow/'.strtolower($appName).'.git';
+		}
 
         $dbDatabase = ($databaseConfig['DB_CONNECTION'] ?? '') === 'sqlite'
             ? 'database/database.sqlite'
