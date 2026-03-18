@@ -63,7 +63,7 @@ final class StarterkitSetupCommand extends Command
             $shouldMigrate = confirm('Run migrations now?', default: false);
             if ($shouldMigrate) {
                 $this->guardAgainstRemoteDatabase();
-                $this->runArtisanCommand(['migrate', '--graceful', '--ansi']);
+                $this->runArtisanCommand(['migrate', '--ansi']);
 
                 warning('Seeding may insert demo/default data.');
 
