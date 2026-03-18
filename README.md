@@ -10,14 +10,11 @@ A **easy-to-use Laravel starterkit** with Filament 5 pre-configured.
 
 ```bash
 composer create-project codewow/starterkit your-project-name
-cd your-project-name
-composer install
-npm install
-npm run build
-php artisan serve
 ```
 
-Serve with **Laravel Herd**: the app is available at `https://your-project-name.test`.
+This command executes `php artisan starterkit:setup` after installation, which will guide you through the setup process.
+
+Serve with **Laravel Herd**: the app is available at `http://your-project-name.test`.
 
 ---
 

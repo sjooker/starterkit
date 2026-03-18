@@ -16,7 +16,6 @@ it('can create a new user', function () {
         ->fill('form.first_name', $user->first_name)
         ->fill('form.last_name', $user->last_name)
         ->fill('form.email', $user->email)
-        ->fill('form.password', 'password')
         ->press('.fi-ac-btn-action[type=submit]')
         ->assertSee('Aangemaakt');
 
