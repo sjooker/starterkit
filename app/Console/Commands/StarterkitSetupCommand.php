@@ -215,6 +215,9 @@ ASCII;
 
         File::put($path, $contents);
 
+		// Refresh config
+		$this->runArtisanCommand(['config:clear', '--ansi']);
+
         info('Updated .env values.');
     }
 
