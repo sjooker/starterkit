@@ -216,9 +216,15 @@ ASCII;
 
         File::put($path, $contents);
 
-		// Refresh config
-		$this->runArtisanCommand(['config:clear', '--ansi']);
-		$this->runArtisanCommand(['cache:clear', '--ansi']);
+		// Refresh environment variables
+        foreach ($values as $key => $value) {
+            $_ENV[$key] = $value;
+            $_SERVER[$key] = $value;
+            putenv("{$key}={$value}");
+        }
+
+		// Clear config
+        $this->runArtisanCommand(['config:clear', '--ansi']);
 
         info('Updated .env values.');
     }
