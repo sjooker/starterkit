@@ -57,9 +57,6 @@ final class StarterkitSetupCommand extends Command
             if ($shouldMigrate) {
                 $this->guardAgainstRemoteDatabase();
 
-                // Clear config
-                $this->runArtisanCommand(['config:clear', '--ansi']);
-
                 // Run migrations
                 $this->runArtisanCommand(['migrate', '--ansi']);
 
@@ -221,6 +218,7 @@ ASCII;
 
 		// Refresh config
 		$this->runArtisanCommand(['config:clear', '--ansi']);
+		$this->runArtisanCommand(['cache:clear', '--ansi']);
 
         info('Updated .env values.');
     }
@@ -336,9 +334,9 @@ ASCII;
             required: false,
         );
 
-		if ($repoUrl === '') {
-			$repoUrl = 'git@github.com:codewow/'.strtolower($appName).'.git';
-		}
+        if ($repoUrl === '') {
+            $repoUrl = 'git@github.com:codewow/'.mb_strtolower($appName).'.git';
+        }
 
         $dbDatabase = ($databaseConfig['DB_CONNECTION'] ?? '') === 'sqlite'
             ? 'database/database.sqlite'
