@@ -50,12 +50,6 @@ final class StarterkitSetupCommand extends Command
             $this->runProcess(['composer', 'install'], base_path());
         }
 
-        if ($this->shouldRunStep('npm install & build', ! File::isDirectory(base_path('node_modules')))) {
-            $this->runProcess(['npm', 'install'], base_path());
-            $this->runProcess(['npx', 'playwright', 'install'], base_path());
-            $this->runProcess(['npm', 'run', 'build'], base_path());
-        }
-
         if ($this->input->isInteractive()) {
             warning('Running migrations will modify the database.');
 
@@ -77,6 +71,12 @@ final class StarterkitSetupCommand extends Command
 
             info('Cleaning up starterkit files...');
             $this->cleanupStarterkitFiles();
+        }
+
+        if ($this->shouldRunStep('npm install & build', ! File::isDirectory(base_path('node_modules')))) {
+            $this->runProcess(['npm', 'install'], base_path());
+            $this->runProcess(['npx', 'playwright', 'install'], base_path());
+            $this->runProcess(['npm', 'run', 'build'], base_path());
         }
 
         info('Setup complete.');
@@ -270,6 +270,9 @@ ASCII;
     {
         $connection = $this->readEnvValueFromFile('DB_CONNECTION');
         $host = $this->readEnvValueFromFile('DB_HOST');
+
+        // Log $connection to console
+        info($connection, $host);
 
         if ($connection === 'sqlite') {
             return;
