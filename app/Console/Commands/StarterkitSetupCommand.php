@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Override;
 use RuntimeException;
+use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 
 use function Laravel\Prompts\confirm;
@@ -80,8 +81,11 @@ final class StarterkitSetupCommand extends Command
             $this->runProcess(['npm', 'run', 'build'], base_path());
         }
 
+        if ($this->input->isInteractive()) {
+            $this->maybeOfferHerdLink($appUrl);
+        }
+
         info('Setup complete.');
-        note('If you want a dev server: run `composer run dev`.');
 
         return self::SUCCESS;
     }
@@ -216,14 +220,7 @@ ASCII;
 
         File::put($path, $contents);
 
-		// Refresh environment variables
-        foreach ($values as $key => $value) {
-            $_ENV[$key] = $value;
-            $_SERVER[$key] = $value;
-            putenv("{$key}={$value}");
-        }
-
-		// Clear config
+        // Clear config
         $this->runArtisanCommand(['config:clear', '--ansi']);
 
         info('Updated .env values.');
@@ -239,6 +236,11 @@ ASCII;
         }
 
         $suffix = str_ends_with($contents, "\n") ? '' : "\n";
+
+		// Refresh in-memory environment variables
+		$_ENV[$key] = $value;
+		$_SERVER[$key] = $value;
+		putenv("{$key}={$value}");
 
         return $contents.$suffix.$key.'='.$normalizedValue."\n";
     }
@@ -272,6 +274,44 @@ ASCII;
         }
 
         return confirm("Run `{$label}` now?", default: true);
+    }
+
+    private function isHerdAvailable(): bool
+    {
+        return (new ExecutableFinder)->find('herd') !== null;
+    }
+
+    private function resolveHerdLinkName(string $appUrl): string
+    {
+        $host = parse_url($appUrl, PHP_URL_HOST);
+
+        if (is_string($host) && preg_match('/^([^.]+)\.test$/i', $host, $matches) === 1) {
+            return $matches[1];
+        }
+
+        return basename(base_path());
+    }
+
+    private function maybeOfferHerdLink(string $appUrl): void
+    {
+        if (! $this->isHerdAvailable()) {
+			note('If you want a dev server: run `composer run dev`.');
+            return;
+        }
+
+        $linkName = $this->resolveHerdLinkName($appUrl);
+
+        if (! confirm(
+            label: "Link this site in Herd as `{$linkName}.test`? (runs `herd link {$linkName}`)",
+            default: true,
+        )) {
+			note('If you want a dev server: run `composer run dev`.');
+            return;
+        }
+
+        $this->runProcess(['herd', 'link', $linkName], base_path());
+
+        info("Herd link created for http://{$linkName}.test");
     }
 
     private function guardAgainstRemoteDatabase(): void
