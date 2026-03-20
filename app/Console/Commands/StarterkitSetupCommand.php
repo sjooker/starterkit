@@ -56,12 +56,16 @@ final class StarterkitSetupCommand extends Command
             $shouldMigrate = confirm('Run migrations now?', default: false);
             if ($shouldMigrate) {
                 $this->guardAgainstRemoteDatabase();
+
+                // Clear config
+                $this->runArtisanCommand(['config:clear', '--ansi']);
+
+                // Run migrations
                 $this->runArtisanCommand(['migrate', '--ansi']);
 
                 warning('Seeding may insert demo/default data.');
 
                 if (confirm('Run database seeders now?', default: false)) {
-                    $this->guardAgainstRemoteDatabase();
                     $this->runArtisanCommand(['db:seed', '--ansi']);
                 }
             }
@@ -270,9 +274,6 @@ ASCII;
     {
         $connection = $this->readEnvValueFromFile('DB_CONNECTION');
         $host = $this->readEnvValueFromFile('DB_HOST');
-
-        // Log $connection to console
-        info($connection, $host);
 
         if ($connection === 'sqlite') {
             return;
