@@ -237,10 +237,10 @@ ASCII;
 
         $suffix = str_ends_with($contents, "\n") ? '' : "\n";
 
-		// Refresh in-memory environment variables
-		$_ENV[$key] = $value;
-		$_SERVER[$key] = $value;
-		putenv("{$key}={$value}");
+        // Refresh in-memory environment variables
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+        putenv("{$key}={$value}");
 
         return $contents.$suffix.$key.'='.$normalizedValue."\n";
     }
@@ -295,7 +295,8 @@ ASCII;
     private function maybeOfferHerdLink(string $appUrl): void
     {
         if (! $this->isHerdAvailable()) {
-			note('If you want a dev server: run `composer run dev`.');
+            note('If you want a dev server: run `composer run dev`.');
+
             return;
         }
 
@@ -305,7 +306,8 @@ ASCII;
             label: "Link this site in Herd as `{$linkName}.test`? (runs `herd link {$linkName}`)",
             default: true,
         )) {
-			note('If you want a dev server: run `composer run dev`.');
+            note('If you want a dev server: run `composer run dev`.');
+
             return;
         }
 
