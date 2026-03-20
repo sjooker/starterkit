@@ -221,6 +221,13 @@ ASCII;
 
         File::put($path, $contents);
 
+        // Refresh in-memory environment variables
+        foreach ($values as $key => $value) {
+            $_ENV[$key] = $value;
+            $_SERVER[$key] = $value;
+            putenv("{$key}={$value}");
+        }
+
         // Clear config
         $this->runArtisanCommand(['config:clear', '--ansi']);
 
@@ -237,12 +244,7 @@ ASCII;
         }
 
         $suffix = str_ends_with($contents, "\n") ? '' : "\n";
-
-        // Refresh in-memory environment variables
-        $_ENV[$key] = $value;
-        $_SERVER[$key] = $value;
-        putenv("{$key}={$value}");
-
+        
         return $contents.$suffix.$key.'='.$normalizedValue."\n";
     }
 
