@@ -168,10 +168,10 @@ ASCII;
         $connection = select(
             label: 'Which database driver do you want to use?',
             options: [
-                'sqlite' => 'SQLite (local file)',
                 'mysql' => 'MySQL',
+                'sqlite' => 'SQLite (local file)',
             ],
-            default: 'sqlite',
+            default: 'mysql',
         );
 
         if ($connection === 'sqlite') {
