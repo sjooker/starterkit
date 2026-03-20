@@ -64,6 +64,9 @@ final class StarterkitSetupCommand extends Command
                 warning('Seeding may insert demo/default data.');
 
                 if (confirm('Run database seeders now?', default: true)) {
+
+                    $this->promptDefaultUserConfig();
+
                     $this->runArtisanCommand(['db:seed', '--ansi']);
                 }
             }
@@ -86,7 +89,7 @@ final class StarterkitSetupCommand extends Command
         }
 
         info('Setup complete.');
-		info('Open the project folder with: "cd '.base_path().'"');
+        info('Open the project folder with: "cd '.basename(base_path()).'"');
 
         return self::SUCCESS;
     }
@@ -207,6 +210,22 @@ ASCII;
         ];
     }
 
+    private function promptDefaultUserConfig(): bool
+    {
+        if (! confirm('Do you want to change the default user credentials?', default: true)) {
+            return false;
+        }
+
+        $this->updateEnvValues([
+            'DEFAULT_USER_FIRST_NAME' => text(label: 'First name', default: 'John', required: true),
+            'DEFAULT_USER_LAST_NAME' => text(label: 'Last name', default: 'Doe', required: true),
+            'DEFAULT_USER_EMAIL' => text(label: 'Email', default: 'admin@example.com', required: true),
+            'DEFAULT_USER_PASSWORD' => text(label: 'Password', default: 'password', required: true),
+        ]);
+
+        return true;
+    }
+
     /**
      * @param  array<string, string>  $values
      */
@@ -244,7 +263,7 @@ ASCII;
         }
 
         $suffix = str_ends_with($contents, "\n") ? '' : "\n";
-        
+
         return $contents.$suffix.$key.'='.$normalizedValue."\n";
     }
 
