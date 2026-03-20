@@ -54,7 +54,7 @@ final class StarterkitSetupCommand extends Command
         if ($this->input->isInteractive()) {
             warning('Running migrations will modify the database.');
 
-            $shouldMigrate = confirm('Run migrations now?', default: false);
+            $shouldMigrate = confirm('Run migrations now?', default: true);
             if ($shouldMigrate) {
                 $this->guardAgainstRemoteDatabase();
 
@@ -63,7 +63,7 @@ final class StarterkitSetupCommand extends Command
 
                 warning('Seeding may insert demo/default data.');
 
-                if (confirm('Run database seeders now?', default: false)) {
+                if (confirm('Run database seeders now?', default: true)) {
                     $this->runArtisanCommand(['db:seed', '--ansi']);
                 }
             }
@@ -86,6 +86,7 @@ final class StarterkitSetupCommand extends Command
         }
 
         info('Setup complete.');
+		info('Open the project folder with: "cd '.base_path().'"');
 
         return self::SUCCESS;
     }
